@@ -1,0 +1,13 @@
+{
+  "profiles": {
+    "WarehouseCrm Local": {
+      "commandName": "Project",
+      "environmentVariables": {
+        "WAREHOUSE_CRM_CONNECTION_STRING": "Host=127.0.0.1;Port=5432;Database=warehouse_crm;Username=warehouse_crm;Password=warehouse_crm;Pooling=true",
+        "WAREHOUSE_CRM_PORT": "5000",
+        "WAREHOUSE_CRM_PUBLIC_URL": "http://127.0.0.1:5000",
+        "WAREHOUSE_CRM_BOOTSTRAP_FILE": "client_crm_data.json"
+      }
+    }
+  }
+}

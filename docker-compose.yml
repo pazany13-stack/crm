@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: warehouse_crm
+      POSTGRES_USER: warehouse_crm
+      POSTGRES_PASSWORD: warehouse_crm
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U warehouse_crm -d warehouse_crm"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      WAREHOUSE_CRM_CONNECTION_STRING: Host=postgres;Port=5432;Database=warehouse_crm;Username=warehouse_crm;Password=warehouse_crm;Pooling=true
+      WAREHOUSE_CRM_PORT: 8080
+      WAREHOUSE_CRM_NO_BROWSER: "1"
+      WAREHOUSE_CRM_PUBLIC_URL: http://localhost
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    depends_on:
+      - app
+    ports:
+      - "80:80"
+    volumes:
+      - ./deploy/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  postgres_data:
